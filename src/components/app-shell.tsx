@@ -78,10 +78,10 @@ export function AppShell({ children }: { children: ReactNode }) {
                 {["English", "Español · preview", "Français · preview", "हिन्दी · preview"].map((item) => <option key={item} value={item}>{item}</option>)}
               </select>
             </label>
-            <Link href="/account/login" className="btn-secondary !min-h-10 !px-3 !text-xs">
+            <Link href="/account?mode=login" className="btn-secondary !min-h-10 !px-3 !text-xs">
               <UserRound size={15} /> Sign in
             </Link>
-            <Link href="/account/register" className="btn-primary !min-h-10 !px-3 !text-xs">Join free</Link>
+            <Link href="/account?mode=register" className="btn-primary !min-h-10 !px-3 !text-xs">Join free</Link>
           </div>
 
           <button type="button" className="grid size-10 place-items-center rounded-lg border border-line text-ink xl:hidden" aria-label={mobileOpen ? "Close menu" : "Open menu"} onClick={() => setMobileOpen((open) => !open)}>
@@ -96,7 +96,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
             <nav className="grid grid-cols-2 gap-1" aria-label="Mobile travel categories">
               {primaryLinks.map(([label, href]) => <Link className="rounded-lg px-3 py-2.5 text-sm font-bold text-ink no-underline hover:bg-cream" href={href} key={label} onClick={() => setMobileOpen(false)}>{label}</Link>)}
-              <Link className="rounded-lg px-3 py-2.5 text-sm font-bold text-ink no-underline hover:bg-cream" href="/account/login">Sign in / Register</Link>
+              <Link className="rounded-lg px-3 py-2.5 text-sm font-bold text-ink no-underline hover:bg-cream" href="/account?mode=login">Sign in / Register</Link>
             </nav>
           </div>
         )}
@@ -105,9 +105,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       <Footer />
       <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line bg-white/95 px-2 py-2 shadow-[0_-8px_24px_rgba(27,52,68,.08)] backdrop-blur md:hidden" aria-label="Quick links">
         <Link className="flex flex-col items-center gap-1 text-[0.65rem] font-bold text-muted no-underline" href="/"><Plane size={18} />Explore</Link>
-        <Link className="flex flex-col items-center gap-1 text-[0.65rem] font-bold text-muted no-underline" href="/account/bookings"><WalletCards size={18} />Bookings</Link>
+        <Link className="flex flex-col items-center gap-1 text-[0.65rem] font-bold text-muted no-underline" href="/account?mode=bookings"><WalletCards size={18} />Bookings</Link>
         <Link className="flex flex-col items-center gap-1 text-[0.65rem] font-bold text-muted no-underline" href="/#offers"><ArrowUpRight size={18} />Offers</Link>
-        <Link className="flex flex-col items-center gap-1 text-[0.65rem] font-bold text-muted no-underline" href="/account/dashboard"><UserRound size={18} />Account</Link>
+        <Link className="flex flex-col items-center gap-1 text-[0.65rem] font-bold text-muted no-underline" href="/account?mode=dashboard"><UserRound size={18} />Account</Link>
       </nav>
     </>
   );
@@ -130,7 +130,7 @@ function Footer() {
             {[
               { title: "Explore", links: [["Flights", "/search?category=flight"], ["Hotels", "/search?category=hotel"], ["Trains", "/search?category=train"], ["Bus", "/search?category=bus"]] },
               { title: "Discover", links: [["Holidays", "/search?category=holiday"], ["Activities", "/search?category=activity"], ["Cabs", "/search?category=cab"], ["Destinations", "/#destinations"]] },
-              { title: "Your GlobeWay", links: [["My bookings", "/account/bookings"], ["Profile", "/account/dashboard"], ["Wishlist", "/account/wishlist"], ["Admin demo", "/admin"]] },
+              { title: "Your GlobeWay", links: [["My bookings", "/account?mode=bookings"], ["Profile", "/account?mode=profile"], ["Wishlist", "/account?mode=wishlist"], ["Admin demo", "/admin"]] },
               { title: "Need help?", links: [["FAQs", "/#faq"], ["About GlobeWay", "/#why-us"], ["Privacy", "/#footer"], ["Contact", "mailto:hello@globeway.example"]] },
             ].map((column) => <div key={column.title}><h3 className="mb-4 text-xs font-extrabold uppercase tracking-wider text-white/55">{column.title}</h3><div className="grid gap-3">{column.links.map(([label, href]) => <Link className="text-sm text-white/85 no-underline hover:text-[#80e1d5]" href={href} key={label}>{label}</Link>)}</div></div>)}
           </div>

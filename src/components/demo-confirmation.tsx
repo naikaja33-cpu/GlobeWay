@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { ArrowRight, BadgeCheck, CalendarDays, MapPin, ShieldCheck } from "lucide-react";
 import { formatDate, formatMoney } from "@/lib/catalog";
 import { BOOKINGS_KEY, type DemoBooking } from "@/lib/demo-store";
 import { useDemoStorage } from "@/lib/use-demo-storage";
 
-export function DemoConfirmation({ reference }: { reference: string }) {
+export function DemoConfirmation() {
+  const reference = useSearchParams().get("ref") ?? "";
   const bookingValue = useDemoStorage(BOOKINGS_KEY, "[]");
   const bookings = JSON.parse(bookingValue) as DemoBooking[];
   const booking = bookings.find((item) => item.reference === reference) ?? null;
@@ -34,7 +36,7 @@ export function DemoConfirmation({ reference }: { reference: string }) {
           </div>
           <div className="mt-5 flex items-start gap-2 rounded-xl bg-[#f5f8fa] p-4 text-xs leading-5 text-muted"><MapPin size={15} className="mt-0.5 shrink-0 text-brand" />{booking.location}</div>
           <p className="mt-5 flex items-start gap-2 text-xs leading-5 text-muted"><ShieldCheck size={15} className="mt-0.5 shrink-0 text-teal" />Stored only in this browser&apos;s local storage. Clearing browser data removes this demo entry. It cannot be used to travel.</p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row"><Link className="btn-primary" href="/account/bookings">View demo bookings <ArrowRight size={16} /></Link><Link className="btn-secondary" href="/">Explore more</Link></div>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row"><Link className="btn-primary" href="/account?mode=bookings">View demo bookings <ArrowRight size={16} /></Link><Link className="btn-secondary" href="/">Explore more</Link></div>
         </div>
       </div>
     </div>

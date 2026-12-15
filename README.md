@@ -19,8 +19,15 @@ Open http://localhost:3000.
 npm run lint
 npm run typecheck
 npm run build
-npm start
 ```
+
+`npm run build` exports the static site to `out/`.
+
+## Deploy to GitHub Pages
+
+The repository includes a GitHub Actions workflow that builds and deploys the site when changes are pushed to `main`. In **Settings → Pages**, change **Build and deployment → Source** from branch publishing to **GitHub Actions**. The first deployment publishes the site at `https://naikaja33-cpu.github.io/GlobeWay/`.
+
+The GitHub Actions build automatically applies the `/GlobeWay` base path used by a project Pages site. Search state, product selection, account/admin views, and demo booking references use URL query parameters so the client-only booking flow works on static hosting without dynamic server routes.
 
 ## Included prototype areas
 

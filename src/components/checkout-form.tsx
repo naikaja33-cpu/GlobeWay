@@ -63,12 +63,12 @@ export function CheckoutForm({ product, date, returnDate, adults, childCount, in
       status: "awaiting_payment",
       createdAt: new Date().toISOString(),
     });
-    router.push(`/payment/${reference}`);
+    router.push(`/payment?ref=${encodeURIComponent(reference)}`);
   };
 
   return (
     <div className="page-width py-8 sm:py-12">
-      <Link href={`/details/${product.category}/${product.id}`} className="mb-5 inline-flex items-center gap-2 text-sm font-bold text-muted no-underline hover:text-brand"><ArrowLeft size={16} />Back to details</Link>
+      <Link href={`/details?product=${encodeURIComponent(product.id)}&category=${encodeURIComponent(product.category)}`} className="mb-5 inline-flex items-center gap-2 text-sm font-bold text-muted no-underline hover:text-brand"><ArrowLeft size={16} />Back to details</Link>
       <div className="grid items-start gap-6 lg:grid-cols-[1fr_360px]">
         <div>
           <div className="mb-5"><p className="eyebrow">Demo booking · Step 1 of 2</p><h1 className="mb-2 mt-2 text-3xl font-black tracking-tight">Guest details</h1><p className="m-0 text-sm text-muted">Enter fictional traveller details to continue. This will not contact a supplier.</p></div>

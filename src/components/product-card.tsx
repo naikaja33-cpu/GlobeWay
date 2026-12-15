@@ -17,7 +17,10 @@ export function ProductCard({ product, compact = false, detailQuery = "" }: { pr
     const next = saved ? wishlist.filter((id) => id !== product.id) : [...wishlist, product.id];
     writeDemoStorage(WISHLIST_KEY, JSON.stringify(next));
   };
-  const detailHref = `/details/${product.category}/${product.id}${detailQuery ? `?${detailQuery}` : ""}`;
+  const detailParams = new URLSearchParams(detailQuery);
+  detailParams.set("product", product.id);
+  detailParams.set("category", product.category);
+  const detailHref = `/details?${detailParams.toString()}`;
 
   return (
     <article className={`group overflow-hidden rounded-2xl border border-line bg-white transition hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(22,57,77,.12)] ${compact ? "" : "flex flex-col sm:flex-row"}`}>

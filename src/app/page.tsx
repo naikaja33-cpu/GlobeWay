@@ -134,7 +134,7 @@ export default function Home() {
       <section className="bg-[#eaf4fb] py-11">
         <div className="page-width flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
           <div><p className="eyebrow">A note from GlobeWay</p><h2 className="mb-1 mt-2 text-2xl font-black">A little inspiration, now and then</h2><p className="m-0 text-sm text-muted">Newsletter UI preview only; nothing is sent or stored.</p></div>
-          <form className="flex w-full max-w-[460px] gap-2" action="/account/register"><input className="min-w-0 flex-1 rounded-xl border border-line bg-white px-4 text-sm outline-none focus:border-brand" type="email" placeholder="Your email address" aria-label="Your email address" /><button className="btn-primary shrink-0 !px-4 !text-sm" type="submit">Join us <ArrowRight size={15} /></button></form>
+          <form className="flex w-full max-w-[460px] gap-2" action="/account?mode=register"><input className="min-w-0 flex-1 rounded-xl border border-line bg-white px-4 text-sm outline-none focus:border-brand" type="email" placeholder="Your email address" aria-label="Your email address" /><button className="btn-primary shrink-0 !px-4 !text-sm" type="submit">Join us <ArrowRight size={15} /></button></form>
         </div>
       </section>
     </>

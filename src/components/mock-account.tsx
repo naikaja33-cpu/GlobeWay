@@ -11,11 +11,11 @@ import { useDemoStorage, writeDemoStorage } from "@/lib/use-demo-storage";
 const fieldClass = "w-full rounded-xl border border-[#dbe6ed] bg-white px-3.5 py-3 outline-none focus:border-brand focus:ring-4 focus:ring-blue-100";
 
 const accountLinks = [
-  { href: "/account/dashboard", label: "Overview", icon: LayoutDashboard },
-  { href: "/account/bookings", label: "My demo bookings", icon: Ticket },
-  { href: "/account/profile", label: "Profile", icon: UserRound },
-  { href: "/account/travellers", label: "Travellers", icon: CircleUserRound },
-  { href: "/account/wishlist", label: "Wishlist", icon: Bookmark },
+  { mode: "dashboard", label: "Overview", icon: LayoutDashboard },
+  { mode: "bookings", label: "My demo bookings", icon: Ticket },
+  { mode: "profile", label: "Profile", icon: UserRound },
+  { mode: "travellers", label: "Travellers", icon: CircleUserRound },
+  { mode: "wishlist", label: "Wishlist", icon: Bookmark },
 ];
 
 export function MockAccount({ initialMode }: { initialMode: string }) {
@@ -46,13 +46,13 @@ export function MockAccount({ initialMode }: { initialMode: string }) {
     const nextUser = { name, email, phone: String(data.get("phone") ?? "") };
     writeDemoStorage(USER_KEY, JSON.stringify(nextUser));
     setMessage("Demo account is ready in this browser. No real authentication occurred.");
-    router.push("/account/dashboard");
+    router.push("/account?mode=dashboard");
   };
 
   const logout = () => {
     writeDemoStorage(USER_KEY, "");
     window.localStorage.removeItem(USER_KEY);
-    router.push("/account/login");
+    router.push("/account?mode=login");
   };
 
   const saveProfile = (event: FormEvent<HTMLFormElement>) => {
@@ -114,10 +114,10 @@ export function MockAccount({ initialMode }: { initialMode: string }) {
           </form>}
           {message && <p role="status" className="mt-4 rounded-lg bg-[#edf8f5] p-3 text-xs font-bold text-[#087a6d]">{message}</p>}
           <div className="mt-5 grid gap-2 text-center text-sm font-bold">
-            {mode !== "register" && mode !== "forgot-password" && <Link href="/account/register" className="text-brand no-underline">New here? Create a demo account</Link>}
-            {mode === "register" && <Link href="/account/login" className="text-brand no-underline">Already have a demo profile? Sign in</Link>}
-            {mode === "login" && <Link href="/account/forgot-password" className="text-muted no-underline">Forgot password?</Link>}
-            {mode === "forgot-password" && <Link href="/account/login" className="text-brand no-underline">Back to sign in</Link>}
+            {mode !== "register" && mode !== "forgot-password" && <Link href="/account?mode=register" className="text-brand no-underline">New here? Create a demo account</Link>}
+            {mode === "register" && <Link href="/account?mode=login" className="text-brand no-underline">Already have a demo profile? Sign in</Link>}
+            {mode === "login" && <Link href="/account?mode=forgot-password" className="text-muted no-underline">Forgot password?</Link>}
+            {mode === "forgot-password" && <Link href="/account?mode=login" className="text-brand no-underline">Back to sign in</Link>}
           </div>
           <p className="mb-0 mt-6 flex items-start gap-2 border-t border-line pt-4 text-[0.7rem] leading-5 text-muted"><ShieldCheck size={14} className="mt-0.5 shrink-0 text-teal" />Demo only. Do not enter real passwords or sensitive personal information.</p>
         </div>
@@ -129,28 +129,28 @@ export function MockAccount({ initialMode }: { initialMode: string }) {
     <div className="page-width py-8 sm:py-12">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div><p className="eyebrow">Your GlobeWay</p><h1 className="mb-1 mt-2 text-3xl font-black">{mode === "bookings" ? "My demo bookings" : mode === "wishlist" ? "Saved journeys" : mode === "profile" ? "Profile details" : mode === "travellers" ? "Traveller profiles" : "Your travel dashboard"}</h1><p className="m-0 text-sm text-muted">Everything here is simulated and saved locally in this browser.</p></div>
-        {user ? <button className="btn-secondary !text-sm" onClick={logout} type="button"><LogOut size={15} />Sign out</button> : <Link className="btn-primary !text-sm" href="/account/login"><UserRound size={15} />Sign in (demo)</Link>}
+        {user ? <button className="btn-secondary !text-sm" onClick={logout} type="button"><LogOut size={15} />Sign out</button> : <Link className="btn-primary !text-sm" href="/account?mode=login"><UserRound size={15} />Sign in (demo)</Link>}
       </div>
       <div className="demo-notice mb-6">DEMO ACCOUNT · No real login, bookings, traveller records or cancellation requests are created.</div>
       <div className="grid items-start gap-5 lg:grid-cols-[235px_1fr]">
         <aside className="surface p-3">
           <div className="mb-3 rounded-xl bg-[#f4f8fa] p-4"><div className="grid size-10 place-items-center rounded-full bg-blue-100 text-brand"><UserRound size={19} /></div><p className="mb-0 mt-3 font-extrabold">{user?.name ?? "Guest traveller"}</p><p className="mb-0 mt-1 truncate text-xs text-muted">{user?.email ?? "Not signed in"}</p></div>
-          <nav className="grid gap-1" aria-label="Account navigation">{accountLinks.map(({ href, label, icon: Icon }) => <Link className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-bold no-underline ${mode === href.split("/").pop() ? "bg-blue-50 text-brand" : "text-[#516977] hover:bg-[#f5f8fa]"}`} href={href} key={href}><Icon size={16} />{label}</Link>)}</nav>
+          <nav className="grid gap-1" aria-label="Account navigation">{accountLinks.map(({ mode: linkMode, label, icon: Icon }) => <Link className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-bold no-underline ${mode === linkMode ? "bg-blue-50 text-brand" : "text-[#516977] hover:bg-[#f5f8fa]"}`} href={`/account?mode=${linkMode}`} key={linkMode}><Icon size={16} />{label}</Link>)}</nav>
           <Link className="mt-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-bold text-muted no-underline hover:bg-[#f5f8fa]" href="/"><ArrowRight size={16} />Back to explore</Link>
         </aside>
         <section className="min-w-0">
           {message && <p role="status" className="mb-4 rounded-lg bg-[#edf8f5] p-3 text-sm font-bold text-[#087a6d]">{message}</p>}
           {mode === "profile" ? <div className="surface p-5 sm:p-7"><h2 className="mb-1 mt-0 text-xl font-extrabold">Edit sample profile</h2><p className="mb-5 text-sm text-muted">Saved to local browser storage only.</p><form className="grid gap-4 sm:grid-cols-2" onSubmit={saveProfile}><label className="field"><span>Name</span><input className={fieldClass} name="name" defaultValue={user?.name ?? ""} required minLength={2} /></label><label className="field"><span>Email</span><input className={fieldClass} name="email" type="email" defaultValue={user?.email ?? ""} required /></label><label className="field"><span>Phone</span><input className={fieldClass} name="phone" type="tel" defaultValue={user?.phone ?? ""} /></label><div className="sm:col-span-2"><button className="btn-primary" type="submit">Save demo profile</button></div></form></div> :
           mode === "travellers" ? <div className="surface p-5 sm:p-6"><h2 className="mb-1 mt-0 text-xl font-extrabold">Traveller list</h2><p className="mb-5 text-sm text-muted">Fictional names saved to your browser profile only. No documents or sensitive details are collected.</p><form className="mb-5 flex flex-col gap-2 sm:flex-row" onSubmit={addTraveller}><label className="field flex-1"><span className="sr-only">Traveller name</span><input className={fieldClass} name="travellerName" placeholder="Add a traveller name" minLength={2} required /></label><button className="btn-primary shrink-0" type="submit">Add traveller</button></form><div className="grid gap-2">{(user?.travellers ?? []).map((name, index) => <div className="flex items-center justify-between gap-3 rounded-xl border border-line p-3" key={`${name}-${index}`}><span className="flex items-center gap-2 text-sm font-bold"><CircleUserRound size={17} className="text-brand" />{name}</span><button className="text-xs font-bold text-red-700" type="button" onClick={() => removeTraveller(name)}>Remove</button></div>)}</div>{(user?.travellers ?? []).length === 0 && <p className="m-0 rounded-xl bg-[#f4f8fa] p-4 text-sm text-muted">No saved demo travellers yet.</p>}<div className="mt-5 rounded-xl bg-[#f4f8fa] p-4 text-sm"><strong>Primary contact</strong><p className="mb-0 mt-1 text-muted">{user?.name ?? "Guest traveller"} · {user?.email ?? "No demo account required"}</p></div></div> :
-          mode === "wishlist" ? <div><h2 className="mb-4 mt-0 text-xl font-extrabold">{wishlist.length} saved sample option{wishlist.length === 1 ? "" : "s"}</h2>{wishlist.length ? <div className="grid gap-4">{wishlist.map((product) => <div key={product.id} className="surface flex flex-wrap items-center justify-between gap-3 p-4"><div><p className="mb-1 mt-0 font-extrabold">{product.name}</p><p className="m-0 text-sm text-muted">{product.location}</p></div><Link href={`/details/${product.category}/${product.id}`} className="btn-secondary !text-xs">View <ArrowRight size={14} /></Link></div>)}</div> : <div className="surface p-8 text-center"><Bookmark className="mx-auto text-brand" /><p className="mb-0 mt-3 text-sm text-muted">Tap the heart on any sample listing to save it here.</p><Link className="btn-primary mt-4" href="/">Explore options</Link></div>}</div> :
+          mode === "wishlist" ? <div><h2 className="mb-4 mt-0 text-xl font-extrabold">{wishlist.length} saved sample option{wishlist.length === 1 ? "" : "s"}</h2>{wishlist.length ? <div className="grid gap-4">{wishlist.map((product) => <div key={product.id} className="surface flex flex-wrap items-center justify-between gap-3 p-4"><div><p className="mb-1 mt-0 font-extrabold">{product.name}</p><p className="m-0 text-sm text-muted">{product.location}</p></div><Link href={`/details?product=${encodeURIComponent(product.id)}&category=${encodeURIComponent(product.category)}`} className="btn-secondary !text-xs">View <ArrowRight size={14} /></Link></div>)}</div> : <div className="surface p-8 text-center"><Bookmark className="mx-auto text-brand" /><p className="mb-0 mt-3 text-sm text-muted">Tap the heart on any sample listing to save it here.</p><Link className="btn-primary mt-4" href="/">Explore options</Link></div>}</div> :
           mode === "bookings" ? <div><div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="m-0 text-xl font-extrabold">Booking history</h2><span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-brand">{bookings.length} local demo</span></div>{bookings.length ? <div className="grid gap-3">{bookings.map((booking) => <BookingRow key={booking.reference} booking={booking} onCancel={requestCancel} />)}</div> : <div className="surface p-8 text-center"><CalendarDays className="mx-auto text-brand" /><h3 className="mb-2 mt-3 font-extrabold">Your sample trips will show up here</h3><p className="text-sm text-muted">Try any category and complete the simulated checkout journey.</p><Link className="btn-primary mt-2" href="/">Explore trips</Link></div>}</div> :
           <div className="grid gap-4">
             <div className="grid gap-3 sm:grid-cols-3">
               {[["Demo bookings", String(bookings.length), Ticket], ["Saved ideas", String(wishlistIds.length), Bookmark], ["Status", user ? "Demo member" : "Guest", ShieldCheck]].map(([label, value, Icon]) => { const MetricIcon = Icon as typeof Ticket; return <div key={label as string} className="surface p-4"><MetricIcon size={18} className="text-brand" /><p className="mb-1 mt-3 text-xs text-muted">{label as string}</p><p className="m-0 text-lg font-black">{value as string}</p></div>; })}
             </div>
-            <div className="surface p-5"><div className="mb-4 flex items-center justify-between"><div><h2 className="mb-1 mt-0 text-lg font-extrabold">Recent demo bookings</h2><p className="m-0 text-xs text-muted">Stored in this browser only</p></div><Link className="text-xs font-bold text-brand no-underline" href="/account/bookings">View all</Link></div>{bookings.slice(0, 3).map((booking) => <BookingRow key={booking.reference} booking={booking} onCancel={requestCancel} />)}{bookings.length === 0 && <p className="text-sm text-muted">No demo bookings yet. Choose a sample trip to begin.</p>}</div>
+            <div className="surface p-5"><div className="mb-4 flex items-center justify-between"><div><h2 className="mb-1 mt-0 text-lg font-extrabold">Recent demo bookings</h2><p className="m-0 text-xs text-muted">Stored in this browser only</p></div><Link className="text-xs font-bold text-brand no-underline" href="/account?mode=bookings">View all</Link></div>{bookings.slice(0, 3).map((booking) => <BookingRow key={booking.reference} booking={booking} onCancel={requestCancel} />)}{bookings.length === 0 && <p className="text-sm text-muted">No demo bookings yet. Choose a sample trip to begin.</p>}</div>
             <div className="surface p-5"><div className="mb-4 flex items-center justify-between"><h2 className="m-0 text-lg font-extrabold">Start exploring</h2><MapPin size={18} className="text-brand" /></div><div className="flex flex-wrap gap-2">{categories.map((category) => <Link key={category.id} href={`/search?category=${category.id}`} className="rounded-full border border-line px-3 py-2 text-xs font-bold text-ink no-underline hover:border-brand hover:text-brand">{categoryLabels[category.id]}</Link>)}</div></div>
-            <div className="surface flex flex-wrap items-center justify-between gap-4 p-5"><div><h2 className="mb-1 mt-0 text-lg font-extrabold">Manage your profile</h2><p className="m-0 text-sm text-muted">Update your demo contact information.</p></div><Link className="btn-secondary !text-sm" href="/account/profile">Edit profile <ArrowRight size={14} /></Link></div>
+            <div className="surface flex flex-wrap items-center justify-between gap-4 p-5"><div><h2 className="mb-1 mt-0 text-lg font-extrabold">Manage your profile</h2><p className="m-0 text-sm text-muted">Update your demo contact information.</p></div><Link className="btn-secondary !text-sm" href="/account?mode=profile">Edit profile <ArrowRight size={14} /></Link></div>
           </div>}
         </section>
       </div>
@@ -163,6 +163,6 @@ function BookingRow({ booking, onCancel }: { booking: DemoBooking; onCancel: (bo
   const product = getProduct(booking.productId);
   return   <article className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line p-4 last:mb-0">
   <div className="min-w-0 flex-1"><div className="mb-1 flex flex-wrap items-center gap-2"><h3 className="m-0 text-sm font-extrabold">{booking.productName}</h3><span className={`rounded-full px-2 py-1 text-[0.64rem] font-extrabold ${booking.status === "demo_confirmed" ? "bg-[#e6f5f2] text-[#087a6d]" : booking.status === "cancel_request" ? "bg-[#fff1e9] text-[#9a4f18]" : "bg-[#f3f5f6] text-muted"}`}>{booking.status === "demo_confirmed" ? "Demo confirmed" : booking.status === "cancel_request" ? "Demo cancel requested" : "Awaiting demo payment"}</span></div><p className="m-0 text-xs text-muted">{categoryLabels[booking.category]} · {booking.location} · {formatDate(booking.date)}{booking.returnDate ? ` – ${formatDate(booking.returnDate)}` : ""}</p>{booking.itemOption && <p className="mb-0 mt-1 text-[0.68rem] font-bold text-muted">{booking.itemOption}</p>}<p className="mb-0 mt-1 text-[0.68rem] text-muted">Reference {booking.reference} · {formatMoney(booking.total, booking.currency)}</p></div>
-    <div className="flex gap-2"><Link className="btn-secondary !min-h-9 !px-3 !text-[0.68rem]" href={`/account/bookings/${booking.reference}`}>Details</Link>{booking.status === "demo_confirmed" && <button className="btn-secondary !min-h-9 !px-3 !text-[0.68rem]" type="button" onClick={() => onCancel(booking)}>Request cancel</button>}{product && booking.status === "awaiting_payment" && <Link className="btn-primary !min-h-9 !px-3 !text-[0.68rem]" href={`/payment/${booking.reference}`}>Payment</Link>}</div>
+    <div className="flex gap-2"><Link className="btn-secondary !min-h-9 !px-3 !text-[0.68rem]" href={`/account/booking?ref=${encodeURIComponent(booking.reference)}`}>Details</Link>{booking.status === "demo_confirmed" && <button className="btn-secondary !min-h-9 !px-3 !text-[0.68rem]" type="button" onClick={() => onCancel(booking)}>Request cancel</button>}{product && booking.status === "awaiting_payment" && <Link className="btn-primary !min-h-9 !px-3 !text-[0.68rem]" href={`/payment?ref=${encodeURIComponent(booking.reference)}`}>Payment</Link>}</div>
   </article>;
 }

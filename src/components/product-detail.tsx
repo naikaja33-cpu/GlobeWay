@@ -2,17 +2,18 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, BadgeCheck, CalendarDays, Check, Clock3, MapPin, ShieldCheck, Star, UsersRound } from "lucide-react";
 import { formatDate, formatMoney, getStayNights, type Currency, type Product } from "@/lib/catalog";
 import { CURRENCY_KEY } from "@/lib/demo-store";
 import { useDemoStorage } from "@/lib/use-demo-storage";
 
-export function ProductDetail({ product, searchContext }: { product: Product; searchContext: string }) {
+export function ProductDetail({ product }: { product: Product }) {
   const router = useRouter();
+  const currentSearch = useSearchParams();
   const currencyValue = useDemoStorage(CURRENCY_KEY, "USD");
   const currency: Currency = ["INR", "USD", "EUR", "GBP", "AED", "SGD"].includes(currencyValue) ? currencyValue as Currency : "USD";
-  const search = new URLSearchParams(searchContext);
+  const search = new URLSearchParams(currentSearch.toString());
   const guests = Math.max(1, Math.min(9, Number(search.get("adults")) || 1));
   const childGuests = Math.max(0, Math.min(8, Number(search.get("children")) || 0));
   const roomCount = Math.max(1, Math.min(6, Number(search.get("rooms")) || 1));
@@ -36,13 +37,15 @@ export function ProductDetail({ product, searchContext }: { product: Product; se
       setDateError("Choose a check-out date after check-in.");
       return;
     }
-    const query = new URLSearchParams(searchContext);
+    const query = new URLSearchParams(currentSearch.toString());
     query.set("date", date);
     if (returnDate) query.set("return", returnDate);
     query.set("room", roomType);
     query.set("rooms", String(roomCount));
     query.set("seats", seats.join(","));
-    router.push(`/checkout/${product.category}/${product.id}?${query.toString()}`);
+    query.set("product", product.id);
+    query.set("category", product.category);
+    router.push(`/checkout?${query.toString()}`);
   };
 
   return (

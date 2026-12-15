@@ -1,5 +1,7 @@
-import { redirect } from "next/navigation";
+import { Suspense } from "react";
+import { AccountPageContent } from "@/components/account-page-content";
+import { RouteFallback } from "@/components/route-fallback";
 
 export default function AccountPage() {
-  redirect("/account/dashboard");
+  return <Suspense fallback={<RouteFallback />}><AccountPageContent /></Suspense>;
 }

@@ -1,5 +1,7 @@
-import { AdminDashboard } from "@/components/admin-dashboard";
+import { Suspense } from "react";
+import { AdminPageContent } from "@/components/admin-page-content";
+import { RouteFallback } from "@/components/route-fallback";
 
 export default function AdminPage() {
-  return <AdminDashboard section="overview" />;
+  return <Suspense fallback={<RouteFallback />}><AdminPageContent /></Suspense>;
 }
